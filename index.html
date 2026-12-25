@@ -10,80 +10,171 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    scroll-behavior: smooth;
 }
 
 body {
     font-family: 'Segoe UI', sans-serif;
-    background: #f5f7fb;
-    color: #263238;
-    line-height: 1.7;
+    background: #f3f7fc;
+    color: #25364a;
 }
 
-header {
-    background: #172b4d;
-    color: white;
-    padding: 45px 20px;
-    text-align: center;
+.page {
+    display: none;
+    min-height: 100vh;
 }
 
-.profile-img {
-    width: 145px;
-    height: 145px;
-    border-radius: 50%;
+.page.active {
+    display: block;
+}
+
+/* PAGE 1 */
+
+#home {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 8%;
+    background: linear-gradient(135deg, #eaf3ff, #ffffff);
+}
+
+#home.active {
+    display: flex;
+}
+
+.home-container {
+    max-width: 1100px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+}
+
+.profile-image {
+    width: 330px;
+    height: 400px;
     object-fit: cover;
-    border: 4px solid white;
-    margin-bottom: 15px;
+    border-radius: 25px;
+    border: 7px solid white;
+    box-shadow: 0 12px 35px rgba(50,90,140,0.15);
 }
 
-header h1 {
-    font-size: 34px;
+.intro {
+    max-width: 550px;
 }
 
-header p {
-    color: #d4e2f5;
-    margin-top: 5px;
-}
-
-nav {
-    background: #ffffff;
-    padding: 15px;
-    text-align: center;
-    position: sticky;
-    top: 0;
-    box-shadow: 0 2px 8px #ddd;
-}
-
-nav a {
-    text-decoration: none;
-    color: #172b4d;
+.intro .hello {
+    color: #648ec4;
+    font-size: 19px;
     font-weight: 600;
-    margin: 0 12px;
 }
 
-.container {
-    max-width: 950px;
-    margin: 30px auto;
-    padding: 0 20px;
+.intro h1 {
+    font-size: 52px;
+    color: #233d60;
+    margin: 15px 0;
 }
 
-section {
+.intro h2 {
+    color: #658bb8;
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+.intro p {
+    font-size: 16px;
+    line-height: 1.9;
+    color: #637184;
+}
+
+.button {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 14px 30px;
+    border: none;
+    border-radius: 8px;
+    background: #557fae;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.button:hover {
+    background: #345e8d;
+    transform: translateY(-2px);
+}
+
+/* PAGE 2 */
+
+#resume {
+    padding: 45px 8%;
+}
+
+.resume-container {
+    max-width: 1000px;
+    margin: auto;
     background: white;
-    padding: 25px;
-    margin-bottom: 22px;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px #e3e8ef;
+    padding: 45px;
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(40,70,110,0.08);
 }
 
-h2 {
-    color: #24558a;
-    margin-bottom: 15px;
-    border-bottom: 2px solid #dce8f5;
+.resume-header {
+    text-align: center;
+    padding-bottom: 25px;
+    border-bottom: 2px solid #dce9f7;
+}
+
+.resume-header h1 {
+    color: #284a70;
+    font-size: 36px;
+}
+
+.resume-header p {
+    color: #6685a8;
+    margin-top: 8px;
+}
+
+.contact {
+    margin-top: 15px;
+    font-size: 14px;
+    line-height: 2;
+    color: #56677a;
+}
+
+.section {
+    margin-top: 28px;
+}
+
+.section h2 {
+    color: #426b98;
+    font-size: 20px;
     padding-bottom: 8px;
+    border-bottom: 1px solid #dce9f7;
+    margin-bottom: 13px;
 }
 
-ul {
+.section p, .section li {
+    color: #536274;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.section ul {
     padding-left: 22px;
+}
+
+.project {
+    margin-bottom: 15px;
+}
+
+.project h3 {
+    color: #344f70;
+    font-size: 16px;
+    margin-bottom: 5px;
 }
 
 .skills {
@@ -93,40 +184,78 @@ ul {
 }
 
 .skills span {
-    background: #e8f0fa;
-    color: #214c7c;
-    padding: 8px 16px;
-    border-radius: 20px;
+    background: #edf4fc;
+    color: #41668f;
+    padding: 9px 15px;
+    border-radius: 6px;
+    font-size: 14px;
 }
 
-.project {
-    margin-bottom: 18px;
-}
-
-.project h3 {
-    color: #172b4d;
-}
-
-.contact a {
-    color: #24558a;
-    text-decoration: none;
-}
-
-footer {
+.resume-actions {
     text-align: center;
-    padding: 22px;
-    background: #172b4d;
-    color: white;
+    margin: 30px 0;
 }
 
-@media(max-width:600px) {
-    header h1 {
-        font-size: 27px;
+.footer {
+    text-align: center;
+    padding: 20px;
+    color: #8291a2;
+    font-size: 13px;
+}
+
+@media(max-width: 750px) {
+    .home-container {
+        flex-direction: column;
+        text-align: center;
     }
 
-    nav a {
-        display: inline-block;
-        margin: 5px;
+    .profile-image {
+        width: 250px;
+        height: 300px;
+    }
+
+    .intro h1 {
+        font-size: 38px;
+    }
+
+    #resume {
+        padding: 20px 12px;
+    }
+
+    .resume-container {
+        padding: 22px;
+    }
+}
+
+/* PDF PRINT SETTINGS */
+
+@media print {
+    body {
+        background: white;
+    }
+
+    #home {
+        display: none !important;
+    }
+
+    #resume {
+        display: block !important;
+        padding: 0;
+    }
+
+    .resume-container {
+        box-shadow: none;
+        border-radius: 0;
+        max-width: 100%;
+        padding: 15px;
+    }
+
+    .resume-actions, .footer {
+        display: none !important;
+    }
+
+    .section {
+        break-inside: avoid;
     }
 }
 </style>
@@ -134,113 +263,198 @@ footer {
 
 <body>
 
-<header>
-    <img src="profile.jpg" alt="Ramya Pujari" class="profile-img">
+<!-- PAGE 1: HOME -->
 
-    <h1>Ramya Pujari</h1>
-    <p>Computer Science Engineering Student</p>
-    <p>Aspiring Software Developer | Technology Enthusiast</p>
-</header>
+<section id="home" class="page active">
 
-<nav>
-    <a href="#about">About</a>
-    <a href="#education">Education</a>
-    <a href="#skills">Skills</a>
-    <a href="#projects">Projects</a>
-    <a href="#certificates">Certificates</a>
-    <a href="#contact">Contact</a>
-</nav>
+    <div class="home-container">
 
-<div class="container">
+        <img src="profile.jpg"
+             alt="Ramya Pujari"
+             class="profile-image">
 
-<section id="about">
-    <h2>About Me</h2>
-    <p>
-        I am Ramya Pujari, a Computer Science Engineering student
-        at Maratha Mandal Engineering College, affiliated with VTU.
-        I am passionate about programming, technology and software
-        development. I enjoy learning new technologies and
-        improving my technical and problem-solving skills.
-        My goal is to build a successful career in the IT industry.
-    </p>
-</section>
+        <div class="intro">
 
-<section id="education">
-    <h2>Education</h2>
+            <div class="hello">HELLO, WELCOME TO MY PORTFOLIO</div>
 
-    <h3>Bachelor of Engineering – Computer Science</h3>
-    <p>Maratha Mandal Engineering College</p>
-    <p>Visvesvaraya Technological University (VTU)</p>
-    <p>Expected Graduation: 2028</p>
-    <p>CGPA: 8.4</p>
-</section>
+            <h1>I'm Ramya Pujari</h1>
 
-<section id="skills">
-    <h2>Technical Skills</h2>
+            <h2>Computer Science Engineering Student</h2>
 
-    <div class="skills">
-        <span>C</span>
-        <span>C++</span>
-        <span>Java</span>
-        <span>SQL</span>
-        <span>Python (Beginner)</span>
-        <span>HTML</span>
-        <span>CSS</span>
-    </div>
-</section>
+            <p>
+                I am a passionate Computer Science Engineering student
+                interested in technology, software development and
+                continuous learning. I enjoy exploring new technologies,
+                developing creative solutions and improving my technical
+                skills through practical projects.
+            </p>
 
-<section id="projects">
-    <h2>Projects</h2>
+            <button class="button" onclick="showResume()">
+                Explore My Resume →
+            </button>
 
-    <div class="project">
-        <h3>1. Instagram Influencer Analytics</h3>
-        <p>
-            A DBMS case study focused on analyzing Instagram
-            influencer-related data using database concepts
-            and SQL queries.
-        </p>
+        </div>
     </div>
 
-    <div class="project">
-        <h3>2. Roomora – Smart Room Finder</h3>
-        <p>
-            A smart room finder and roommate matching platform
-            designed to help students and professionals find
-            suitable rooms and roommates.
-        </p>
-        <p><b>Status:</b> Under Development</p>
+</section>
+
+
+<!-- PAGE 2: RESUME -->
+
+<section id="resume" class="page">
+
+    <div class="resume-container">
+
+        <div class="resume-header">
+
+            <h1>RAMYA PUJARI</h1>
+
+            <p>Computer Science Engineering Student</p>
+
+            <div class="contact">
+                Email: ramyapujari99@gmail.com<br>
+                Phone: +91 9980781799<br>
+                GitHub: github.com/Ramya2830
+            </div>
+
+        </div>
+
+
+        <div class="section">
+
+            <h2>CAREER OBJECTIVE</h2>
+
+            <p>
+                Motivated Computer Science Engineering student seeking
+                opportunities to apply technical knowledge, develop
+                practical skills and contribute to innovative software
+                development projects while continuously learning.
+            </p>
+
+        </div>
+
+
+        <div class="section">
+
+            <h2>EDUCATION</h2>
+
+            <p>
+                <b>Bachelor of Engineering – Computer Science and Engineering</b><br>
+                Maratha Mandal Engineering College<br>
+                Visvesvaraya Technological University (VTU)<br>
+                Expected Graduation: 2028<br>
+                CGPA: 8.4
+            </p>
+
+        </div>
+
+
+        <div class="section">
+
+            <h2>TECHNICAL SKILLS</h2>
+
+            <div class="skills">
+                <span>C</span>
+                <span>C++</span>
+                <span>Java</span>
+                <span>Python</span>
+                <span>SQL</span>
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+                <span>DBMS</span>
+            </div>
+
+        </div>
+
+
+        <div class="section">
+
+            <h2>PROJECTS</h2>
+
+            <div class="project">
+
+                <h3>1. Instagram Influencer Analytics</h3>
+
+                <p>
+                    A DBMS-based case study focused on analysing
+                    Instagram influencer data and understanding
+                    database management concepts.
+                </p>
+
+            </div>
+
+            <div class="project">
+
+                <h3>2. Roomora – Smart Room Finder and Roommate Matching Platform</h3>
+
+                <p>
+                    A web-based platform designed to help students
+                    and professionals find suitable rooms and
+                    compatible roommates. The project is currently
+                    under development.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="section">
+
+            <h2>CERTIFICATIONS</h2>
+
+            <ul>
+                <li>Infosys – Python Certification</li>
+            </ul>
+
+        </div>
+
+
+        <div class="section">
+
+            <h2>AREAS OF INTEREST</h2>
+
+            <ul>
+                <li>Software Development</li>
+                <li>Artificial Intelligence</li>
+                <li>Database Management</li>
+                <li>Learning New Technologies</li>
+            </ul>
+
+        </div>
+
+
+        <div class="resume-actions">
+
+            <button class="button" onclick="window.print()">
+                ↓ Download Resume
+            </button>
+
+        </div>
+
     </div>
+
+    <div class="footer">
+        © 2026 Ramya Pujari | Personal Portfolio
+    </div>
+
 </section>
 
-<section id="certificates">
-    <h2>Certifications</h2>
-    <ul>
-        <li>Infosys – Python Certification</li>
-    </ul>
-</section>
 
-<section id="contact" class="contact">
-    <h2>Contact Me</h2>
+<script>
 
-    <p><b>Email:</b>
-        <a href="mailto:ramyapujari99@gmail.com">
-        ramyapujari99@gmail.com</a>
-    </p>
+function showResume() {
 
-    <p><b>Phone:</b> 9980781799</p>
+    document.getElementById("home").classList.remove("active");
 
-    <p><b>GitHub:</b>
-        <a href="https://github.com/Ramya2830" target="_blank">
-        github.com/Ramya2830</a>
-    </p>
-</section>
+    document.getElementById("resume").classList.add("active");
 
-</div>
+    window.scrollTo(0, 0);
 
-<footer>
-    <p>© 2026 Ramya Pujari | Personal Portfolio</p>
-    <p>Designed with passion ❤️</p>
-</footer>
+}
+
+</script>
 
 </body>
 </html>
